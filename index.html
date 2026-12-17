@@ -57,6 +57,12 @@ a{color:inherit}
 .hero p.lead{margin-top:16px;color:#cfd3ee;font-size:16px}
 .hero p.lead b{color:var(--gold2);font-weight:700}
 
+.ava{position:relative;width:104px;height:104px;margin:0 auto 20px}
+.ava img{width:104px;height:104px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--gold),0 0 0 9px rgba(226,178,92,.18),0 0 34px rgba(242,196,109,.45)}
+.ava svg{position:absolute;right:-12px;top:-8px;width:40px;height:40px;filter:drop-shadow(0 0 8px rgba(242,196,109,.7))}
+.host{display:flex;gap:14px;align-items:center;margin-top:24px}
+.host img{flex:0 0 64px;width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 2px var(--gold)}
+.host p{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 15px;font-size:14.5px;font-weight:600}
 /* calculator */
 .calc{background:var(--paper);color:var(--ink);border-radius:22px;padding:22px 20px 18px;margin:28px 0 0;text-align:left;
   box-shadow:0 0 0 1px rgba(226,178,92,.55),0 0 0 6px rgba(226,178,92,.08),0 30px 60px rgba(0,0,0,.45)}
@@ -222,7 +228,7 @@ footer b{color:#c6cbe8;font-family:var(--serif)}
   <div class="stars" id="stars"></div>
   <div class="wrap">
     <section class="hero">
-      <svg class="moon" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".5" stop-color="#f2c46d"/><stop offset="1" stop-color="#b9822c"/></linearGradient><mask id="hm"><rect width="100" height="100" fill="#fff"/><circle cx="64" cy="40" r="34" fill="#000"/></mask></defs><circle cx="50" cy="50" r="40" fill="url(#hg)" mask="url(#hm)"/></svg>
+      <div class="ava"><img src="img/face.jpg" alt="초승사주 캐릭터"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".5" stop-color="#f2c46d"/><stop offset="1" stop-color="#b9822c"/></linearGradient><mask id="hm"><rect width="100" height="100" fill="#fff"/><circle cx="64" cy="40" r="34" fill="#000"/></mask></defs><circle cx="50" cy="50" r="40" fill="url(#hg)" mask="url(#hm)"/></svg></div>
       <div class="eyebrow">2027 정미년(丁未) 운세</div>
       <h1><span class="w">생일만 넣으면</span><br><span class="foil">나의 2027년이 보여요</span></h1>
       <p class="lead">사주에서 ‘나’를 나타내는 글자, <b>일간</b>.<br>내 일간과 2027년 한 줄 운세를 <b>무료</b>로 확인해 보세요.</p>
@@ -394,6 +400,7 @@ footer b{color:#c6cbe8;font-family:var(--serif)}
       <div class="eyebrow">받는 방법</div>
       <h2>맞춤 리포트는 이렇게 받아요</h2>
     </div>
+    <div class="host reveal"><img src="img/face.jpg" alt=""><p>태어난 시간을 몰라도 괜찮아요. ‘모름’이라고 적어 주세요.</p></div>
     <div class="steps">
       <div class="step reveal"><div class="n">1</div><div><b>결제하며 정보 적기</b><p>호칭·성별, 생년월일(양력·음력, 윤달 여부), 태어난 시간(모르면 모름), 태어난 지역, PDF 받을 메일을 적어 주세요. STANDARD는 고를 주제도 함께 적어요.</p></div></div>
       <div class="step reveal"><div class="n">2</div><div><b>내 사주로 리포트 제작</b><p>적어 주신 정보로 사주를 세우고 리포트를 만들어요.</p></div></div>
