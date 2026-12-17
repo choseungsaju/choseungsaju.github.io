@@ -2,121 +2,459 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>초승사주 · 내 일간 찾기</title>
-<meta name="description" content="생일만 넣으면 내 일간(타고난 나의 글자)과 2027년 한 줄 운세를 무료로 알려 드려요.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>초승사주 · 생일만 넣으면 보이는 나의 2027년</title>
+<meta name="description" content="생일만 넣으면 내 일간(타고난 나의 글자)과 2027년 한 줄 운세를 무료로 알려 드려요. 내 여덟 글자로 만드는 맞춤 사주 리포트 PDF.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#10143a">
+<meta property="og:title" content="초승사주 · 생일만 넣으면 보이는 나의 2027년">
+<meta property="og:description" content="내 일간 무료 확인 · 990원 일간편 · 맞춤 사주 리포트 PDF">
+<meta property="og:image" content="https://dhgus0347-droid.github.io/choseung/img/custom.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-  :root { --bg:#f8ecdd; --bg2:#fffaf3; --ink:#1f2547; --sub:#6e655a; --gold:#b07a2a; --moon:#f2c46d; --navy:#232a52; --line:#ead6ba; }
-  * { box-sizing:border-box; margin:0; padding:0 }
-  body { font-family:'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif; background:var(--bg); color:var(--ink);
-    line-height:1.65; letter-spacing:-.2px; -webkit-font-smoothing:antialiased }
-  main { max-width:480px; margin:0 auto; padding:0 22px 40px }
-  .hero { padding:34px 0 20px; position:relative }
-  .moon { position:absolute; right:8px; top:34px; width:54px; height:54px; border-radius:50%; box-shadow:-12px 6px 0 0 var(--moon); transform:rotate(-20deg) }
-  .kicker { color:var(--gold); font-size:13px; font-weight:700; letter-spacing:3px }
-  h1 { font-size:29px; line-height:1.3; margin:12px 0 10px; font-weight:800; letter-spacing:-1px; color:var(--ink) }
-  h1 em { font-style:normal; color:var(--navy); }
-  p.sub { color:var(--sub); font-size:15px }
-  .card { background:var(--bg2); border:1px solid var(--line); border-radius:18px; padding:20px; margin-top:8px; box-shadow:0 6px 20px rgba(120,80,30,.08) }
-  .seg { display:grid; grid-template-columns:1fr 1fr; background:#f3e4cf; border-radius:12px; padding:4px; margin-bottom:14px }
-  .seg button { border:0; background:transparent; color:var(--sub); font:inherit; font-size:15px; font-weight:700; padding:10px; border-radius:9px; cursor:pointer }
-  .seg button.on { background:var(--navy); color:#fff }
-  label { display:block; font-size:14px; color:var(--sub); margin:12px 0 6px }
-  .three { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:8px }
-  select { width:100%; padding:13px 10px; border-radius:12px; border:1px solid var(--line); background:#fff; color:var(--ink); font-size:16px; font-family:inherit; appearance:none }
-  .check { display:flex; align-items:center; gap:8px; margin-top:10px; font-size:14px; color:var(--sub) }
-  .check input { width:18px; height:18px; accent-color:var(--navy) }
-  .btn { display:block; text-align:center; padding:17px; border-radius:14px; font-weight:800; font-size:17px; text-decoration:none; border:0; width:100%; cursor:pointer; font-family:inherit; margin-top:18px }
-  .btn.gold { background:var(--navy); color:#fff; box-shadow:0 4px 0 #11163a }
-  .btn.off { background:#eee3d4; color:var(--sub); cursor:default }
-  .note { font-size:12.5px; color:var(--sub); margin-top:10px }
-  #res { display:none; margin-top:22px }
-  .btn .price { display:block; font-size:14px; font-weight:700; margin-top:4px; opacity:.95 }
-  .btn .price s { opacity:.6; font-weight:400 }
-  .btn .price b { color:#ff8a7a }
-  .full { display:block; text-decoration:none; color:#fff; background:var(--navy); border-radius:18px; padding:20px; margin-top:16px; box-shadow:0 6px 20px rgba(20,25,60,.18) }
-  .full .k { color:var(--moon); font-size:12.5px; font-weight:700; letter-spacing:2px }
-  .full h3 { font-size:19px; line-height:1.4; margin:6px 0 6px }
-  .full p { font-size:14px; color:#d9dcef }
-  .full .go { display:inline-block; margin-top:12px; background:#fff; color:var(--navy); font-weight:800; font-size:15px; padding:10px 16px; border-radius:12px }
-  .cover { display:block; width:62%; margin:20px auto 0; border-radius:10px; box-shadow:0 8px 22px rgba(60,40,10,.18) }
-  .big { display:flex; align-items:center; gap:16px }
-  .han { font-size:56px; font-weight:800; color:var(--navy); line-height:1; font-family:'Nanum Myeongjo','AppleMyungjo',serif }
-  .big h2 { font-size:22px; line-height:1.3 }
-  .big small { display:block; color:var(--sub); font-size:14px; font-weight:400 }
-  .line { margin-top:16px; font-size:16px }
-  .year { margin-top:14px; padding:14px 16px; border-left:3px solid var(--gold); background:#fbf1e3; border-radius:0 12px 12px 0; font-size:15.5px }
-  .year b { color:var(--gold); display:block; font-size:13px; margin-bottom:2px }
-  .what { margin-top:18px; font-size:14px; color:var(--sub) }
-  .what li { margin-left:18px }
-  .err { color:#c0392b; font-size:14px; margin-top:10px; display:none }
-  footer { margin-top:34px; font-size:12px; color:var(--sub); line-height:1.8 }
+:root{
+  --night:#10143a; --night2:#181d4a; --night3:#232a5e;
+  --cream:#fbf3e6; --paper:#fffaf2; --sand:#f3e6d2; --line:#e7d5b8;
+  --ink:#1b1f3f; --sub:#6c6457; --sub2:#9a8f7e;
+  --gold:#e2b25c; --gold2:#f6d998; --gold3:#a8782a; --red:#ff7a6b;
+  --serif:'Nanum Myeongjo','AppleMyungjo',serif;
+  --sans:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.65;letter-spacing:-.2px;-webkit-font-smoothing:antialiased;word-break:keep-all}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 22px}
+.serif{font-family:var(--serif)}
+.foil{background:linear-gradient(180deg,#fff4d6 0%,#f2c46d 42%,#c08a33 66%,#f7dd9b 88%,#d4a24f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:4px;color:var(--gold3)}
+.night .eyebrow{color:var(--gold)}
+.orn{display:flex;align-items:center;gap:10px;justify-content:center;margin:14px auto 0;width:150px}
+.orn b{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn b:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+.orn i{width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:rgba(16,20,58,.86);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid rgba(226,178,92,.18)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-family:var(--serif);font-weight:800;font-size:18px;letter-spacing:1px}
+.logo svg{width:22px;height:22px}
+.top .mini{font-size:13px;font-weight:700;color:var(--night);background:var(--gold2);text-decoration:none;padding:8px 13px;border-radius:999px}
+
+/* hero */
+.night{background:radial-gradient(ellipse 90% 60% at 50% 0%,#2b3474 0,#181d4a 45%,#0d1033 100%);color:#fff;position:relative;overflow:hidden}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#ffe6a8;box-shadow:0 0 6px #ffe6a8;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.8}}
+.hero{padding:46px 0 34px;text-align:center;position:relative}
+.hero .moon{width:58px;height:58px;margin:0 auto 18px;filter:drop-shadow(0 0 18px rgba(242,196,109,.55))}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(31px,8.6vw,42px);line-height:1.28;letter-spacing:-1px}
+.hero h1 .w{color:#fff}
+.hero p.lead{margin-top:16px;color:#cfd3ee;font-size:16px}
+.hero p.lead b{color:var(--gold2);font-weight:700}
+
+/* calculator */
+.calc{background:var(--paper);color:var(--ink);border-radius:22px;padding:22px 20px 18px;margin:28px 0 0;text-align:left;
+  box-shadow:0 0 0 1px rgba(226,178,92,.55),0 0 0 6px rgba(226,178,92,.08),0 30px 60px rgba(0,0,0,.45)}
+.calc .ttl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.calc .ttl b{font-size:17px}
+.calc .ttl span{font-size:12px;color:var(--gold3);font-weight:700;background:#fbeed6;padding:4px 10px;border-radius:999px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--sand);border-radius:12px;padding:4px;margin-bottom:12px}
+.seg button{border:0;background:transparent;color:var(--sub);font:inherit;font-size:15px;font-weight:700;padding:10px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--night);color:#fff;box-shadow:0 2px 6px rgba(16,20,58,.3)}
+.three{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+select{width:100%;padding:14px 10px;border-radius:12px;border:1px solid var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23a8782a'/%3E%3C/svg%3E") no-repeat right 10px center;color:var(--ink);font-size:16px;font-family:inherit;appearance:none;-webkit-appearance:none}
+.check{display:flex;align-items:center;gap:8px;margin-top:11px;font-size:14px;color:var(--sub);cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--night)}
+.btn{display:block;text-align:center;padding:17px 16px;border-radius:15px;font-weight:800;font-size:17px;text-decoration:none;border:0;width:100%;cursor:pointer;font-family:inherit;transition:transform .12s}
+.btn:active{transform:translateY(2px)}
+.btn.main{margin-top:16px;color:var(--night);background:linear-gradient(180deg,#fbe3a6,#e9b95f);box-shadow:0 4px 0 #b9852f,0 10px 24px rgba(233,185,95,.35)}
+.btn.dark{color:#fff;background:var(--night);box-shadow:0 4px 0 #070920}
+.btn .price{display:block;font-size:14px;font-weight:700;margin-top:3px}
+.btn .price s{opacity:.55;font-weight:500;margin-right:4px}
+.btn .price em{font-style:normal;color:#e0503f;margin-right:4px}
+.btn.dark .price em{color:var(--red)}
+.note{font-size:12.5px;color:var(--sub2);margin-top:10px;text-align:center}
+.err{color:#c0392b;font-size:14px;margin-top:10px;display:none;text-align:center}
+.trust{display:flex;justify-content:center;gap:18px;margin-top:22px;color:#aeb3d6;font-size:12.5px;flex-wrap:wrap}
+.trust span::before{content:"✦ ";color:var(--gold)}
+
+/* result */
+#res{display:none;padding:34px 0 10px}
+.rcard{background:var(--paper);border-radius:22px;padding:26px 22px 22px;box-shadow:0 0 0 1px var(--line),0 18px 40px rgba(90,60,20,.12);text-align:center}
+.medal{width:118px;height:118px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2b3474,#10143a);box-shadow:0 0 0 3px var(--gold),0 0 0 9px rgba(226,178,92,.18),0 14px 30px rgba(16,20,58,.35)}
+.medal span{font-family:var(--serif);font-size:62px;font-weight:800;line-height:1}
+.rcard h2{font-family:var(--serif);font-size:27px;margin-top:16px}
+.rcard .tag{font-size:14px;color:var(--sub);margin-top:2px}
+.rcard .desc{margin-top:14px;font-size:16px;text-align:left}
+.yr{margin-top:16px;text-align:left;padding:15px 16px;background:#fbefdc;border-radius:14px;border-left:3px solid var(--gold3);font-size:15.5px}
+.yr b{display:block;color:var(--gold3);font-size:12.5px;letter-spacing:1px;margin-bottom:3px}
+.lock{margin-top:22px;padding-top:22px;border-top:1px dashed var(--line)}
+.lock .cv{width:58%;margin:0 auto;border-radius:10px;box-shadow:0 16px 30px rgba(40,30,10,.25),0 0 0 1px rgba(168,120,42,.25)}
+.lock h3{font-family:var(--serif);font-size:20px;margin:18px 0 6px}
+.lock ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 16px;text-align:left}
+.lock li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.lock li b{display:block;color:var(--gold3);font-size:11.5px;letter-spacing:1px}
+.pick{font-size:13px;color:var(--sub);margin-top:10px}
+.up{display:flex;gap:14px;align-items:center;margin-top:16px;text-decoration:none;color:#fff;border-radius:20px;padding:14px;background:var(--night);box-shadow:0 0 0 1px rgba(226,178,92,.45),0 18px 40px rgba(16,20,58,.3)}
+.up img{flex:0 0 92px;width:92px;height:92px;border-radius:12px;object-fit:cover}
+.up .in{padding:0}
+.up .in b{font-family:var(--serif);font-size:16.5px;display:block;line-height:1.35}
+.up .in p{font-size:13px;color:#cfd3ee;margin-top:4px;line-height:1.5}
+.up .in span{display:inline-block;margin-top:8px;color:var(--gold2);font-weight:800;font-size:14px}
+
+/* sections */
+section.s{padding:64px 0}
+.h{text-align:center}
+.h h2{font-family:var(--serif);font-size:clamp(25px,6.8vw,31px);line-height:1.35;margin-top:10px;letter-spacing:-.6px}
+.h p{color:var(--sub);margin-top:12px;font-size:15.5px}
+.night .h p{color:#c6cbe8}
+
+/* what is ilgan */
+.gans{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:28px}
+.gans div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 0 10px;text-align:center}
+.gans span{display:block;font-family:var(--serif);font-weight:800;font-size:28px;line-height:1.15}
+.gans small{font-size:11.5px;color:var(--sub)}
+.e-목 span{color:#3f8f5a}.e-화 span{color:#d6533f}.e-토 span{color:#b98a3c}.e-금 span{color:#8a8578}.e-수 span{color:#3f6fc4}
+.explain{margin-top:22px;background:var(--paper);border-radius:18px;padding:20px;border:1px solid var(--line);font-size:15.5px}
+.explain b{color:var(--night)}
+
+/* compare */
+.cmp{display:grid;gap:16px;margin-top:30px}
+.prod{border-radius:22px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(90,60,20,.10)}
+.prod img{width:100%}
+.prod .in{padding:20px 20px 22px}
+.prod .badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;padding:4px 10px;border-radius:999px;background:#fbeed6;color:var(--gold3)}
+.prod h3{font-family:var(--serif);font-size:22px;margin:10px 0 4px}
+.prod .for{color:var(--sub);font-size:14.5px}
+.prod ul{list-style:none;margin:14px 0 16px}
+.prod li{padding:7px 0 7px 26px;position:relative;font-size:15px;border-bottom:1px solid #f1e5d2}
+.prod li::before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;transform:rotate(45deg);background:var(--gold)}
+.prod .pr{display:flex;align-items:baseline;gap:8px;margin-bottom:14px}
+.prod .pr s{color:var(--sub2);font-size:15px}
+.prod .pr em{font-style:normal;color:#e0503f;font-weight:800}
+.prod .pr strong{font-size:26px;font-weight:800}
+.prod .pr small{font-size:14px;color:var(--sub)}
+.prod.hi{background:var(--night);color:#fff;box-shadow:0 0 0 1.5px var(--gold),0 20px 44px rgba(16,20,58,.35)}
+.prod.hi .badge{background:rgba(246,217,152,.16);color:var(--gold2)}
+.prod.hi .for{color:#c6cbe8}
+.prod.hi li{border-color:rgba(255,255,255,.08)}
+.prod.hi .pr s{color:#8f95c0}
+.prod.hi .pr small{color:#c6cbe8}
+.prod.hi .btn.main{margin-top:0}
+
+/* samples */
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 22px 10px;margin:0 -22px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:0 0 78%;scroll-snap-align:center}
+.rail img{border-radius:12px;box-shadow:0 0 0 1px rgba(226,178,92,.5),0 20px 40px rgba(0,0,0,.4)}
+.rail figcaption{margin-top:12px;font-size:13.5px;color:#c6cbe8;text-align:center}
+.rail figcaption b{color:var(--gold2);font-weight:700}
+.hint{text-align:center;font-size:12.5px;color:#8f95c0;margin-top:6px}
+
+/* packages */
+.pk{display:grid;gap:14px;margin-top:28px}
+.tier{position:relative;background:var(--paper);border-radius:20px;padding:20px;box-shadow:0 0 0 1px var(--line),0 10px 26px rgba(90,60,20,.08)}
+.tier.best{box-shadow:0 0 0 2px var(--gold3),0 16px 36px rgba(168,120,42,.2)}
+.tier .rib{position:absolute;top:-11px;right:18px;background:var(--night);color:var(--gold2);font-size:11.5px;font-weight:800;letter-spacing:1px;padding:5px 11px;border-radius:999px}
+.tier .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.tier h4{font-size:13px;letter-spacing:2px;color:var(--gold3)}
+.tier h3{font-family:var(--serif);font-size:21px;margin-top:2px}
+.tier .pp{text-align:right;white-space:nowrap}
+.tier .pp s{display:block;font-size:13px;color:var(--sub2)}
+.tier .pp strong{font-size:22px;font-weight:800}
+.tier .pp em{font-style:normal;font-size:13px;color:#e0503f;font-weight:800;margin-right:4px}
+.tier p{margin-top:10px;font-size:15px;color:#3b3a44}
+.tier .meta{margin-top:10px;font-size:13px;color:var(--sub)}
+
+/* steps */
+.steps{margin-top:28px;display:grid;gap:12px}
+.step{display:flex;gap:16px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px}
+.step .n{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:800;color:var(--gold2);background:var(--night)}
+.step b{display:block;font-size:16px}
+.step p{font-size:14.5px;color:var(--sub);margin-top:2px}
+
+/* faq */
+.faq{margin-top:26px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{list-style:none;cursor:pointer;padding:16px 30px 16px 0;font-weight:700;font-size:16px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:22px;color:var(--gold3);font-weight:400;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 16px;color:#454350;font-size:15px}
+
+/* final */
+.final{text-align:center;padding:70px 0 80px}
+.final h2{font-family:var(--serif);font-size:clamp(27px,7.5vw,34px);line-height:1.32}
+.final p{color:#c6cbe8;margin-top:12px}
+.final .btns{display:grid;gap:12px;margin-top:28px}
+.btn.ghost{color:#fff;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(246,217,152,.6)}
+footer{background:#0b0d29;color:#8f95c0;font-size:12.5px;line-height:1.8;padding:28px 0 110px;text-align:center}
+footer b{color:#c6cbe8;font-family:var(--serif)}
+
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(16,20,58,0),rgba(16,20,58,.92) 30%);transform:translateY(110%);transition:transform .3s}
+.bar.show{transform:none}
+.bar .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bar a{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:14.5px;padding:14px 8px;border-radius:14px}
+.bar .a1{background:var(--paper);color:var(--night)}
+.bar .a2{background:linear-gradient(180deg,#fbe3a6,#e9b95f);color:var(--night)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.stars i{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main>
-  <section class="hero">
-    <div class="moon" aria-hidden="true"></div>
-    <div class="kicker">초승사주 · 무료</div>
-    <h1>생일만 넣으면<br><em>내 일간이 바로 나와요</em></h1>
-    <p class="sub">일간은 사주에서 '나'를 나타내는 글자예요. 내 일간과 2027년 한 줄 운세를 무료로 확인해 보세요.</p>
-  </section>
 
-  <div class="card">
-    <div class="seg" role="tablist">
-      <button type="button" class="on" data-cal="solar">양력</button>
-      <button type="button" data-cal="lunar">음력</button>
-    </div>
-    <label>생년월일</label>
-    <div class="three">
-      <select id="y" aria-label="태어난 해"></select>
-      <select id="m" aria-label="태어난 달"></select>
-      <select id="d" aria-label="태어난 날"></select>
-    </div>
-    <label class="check" id="leapWrap" style="display:none"><input type="checkbox" id="leap"> 윤달이에요</label>
-    <label class="check"><input type="checkbox" id="late"> 밤 11시 30분 ~ 자정 사이에 태어났어요</label>
-    <button class="btn gold" id="go" type="button">내 일간 보기</button>
-    <p class="err" id="err"></p>
-    <p class="note">생일은 이 화면 안에서만 계산하고 어디에도 저장하거나 보내지 않아요.</p>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".5" stop-color="#f2c46d"/><stop offset="1" stop-color="#b9822c"/></linearGradient><mask id="lm"><rect width="100" height="100" fill="#fff"/><circle cx="64" cy="40" r="34" fill="#000"/></mask></defs><circle cx="50" cy="50" r="40" fill="url(#lg)" mask="url(#lm)"/></svg>초승사주</a>
+    <a class="mini" href="#custom">맞춤 리포트</a>
   </div>
+</header>
 
-  <section id="res">
-    <div class="card">
-      <div class="big">
-        <div class="han" id="rHan"></div>
-        <h2 id="rName"></h2>
+<div class="night" id="top">
+  <div class="stars" id="stars"></div>
+  <div class="wrap">
+    <section class="hero">
+      <svg class="moon" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".5" stop-color="#f2c46d"/><stop offset="1" stop-color="#b9822c"/></linearGradient><mask id="hm"><rect width="100" height="100" fill="#fff"/><circle cx="64" cy="40" r="34" fill="#000"/></mask></defs><circle cx="50" cy="50" r="40" fill="url(#hg)" mask="url(#hm)"/></svg>
+      <div class="eyebrow">2027 정미년(丁未) 운세</div>
+      <h1><span class="w">생일만 넣으면</span><br><span class="foil">나의 2027년이 보여요</span></h1>
+      <p class="lead">사주에서 ‘나’를 나타내는 글자, <b>일간</b>.<br>내 일간과 2027년 한 줄 운세를 <b>무료</b>로 확인해 보세요.</p>
+
+      <div class="calc" id="calc">
+        <div class="ttl"><b>내 일간 찾기</b><span>무료 · 10초</span></div>
+        <div class="seg" role="tablist">
+          <button type="button" class="on" data-cal="solar">양력</button>
+          <button type="button" data-cal="lunar">음력</button>
+        </div>
+        <div class="three">
+          <select id="y" aria-label="태어난 해"></select>
+          <select id="m" aria-label="태어난 달"></select>
+          <select id="d" aria-label="태어난 날"></select>
+        </div>
+        <label class="check" id="leapWrap" style="display:none"><input type="checkbox" id="leap"> 윤달이에요</label>
+        <label class="check"><input type="checkbox" id="late"> 밤 11시 30분 ~ 자정 사이에 태어났어요</label>
+        <button class="btn main" id="go" type="button">내 일간 보기</button>
+        <p class="err" id="err"></p>
+        <p class="note">생일은 이 화면 안에서만 계산하고, 어디에도 저장하거나 보내지 않아요.</p>
       </div>
-      <p class="line" id="rDesc"></p>
-      <div class="year"><b>2027년 한 줄</b><span id="rYear"></span></div>
-      <img class="cover" id="rCover" alt="일간편 표지" style="display:none">
-      <a class="btn gold" id="buy" href="#">2027 운세 리포트 받기</a>
-      <ul class="what">
-        <li>나라는 사람 · 2027 한 해 · 열두 달 · 연애·돈·일·몸 (PDF)</li>
-        <li id="rPick">결제 화면 목록에서 내 일간을 골라 주세요</li>
-      </ul>
+      <div class="trust"><span>회원가입 없이</span><span>생일 저장 안 함</span><span>결과 바로 확인</span></div>
+    </section>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="res">
+    <div class="rcard">
+      <div class="medal"><span class="foil" id="rHan"></span></div>
+      <h2 id="rName"></h2>
+      <div class="tag" id="rTag"></div>
+      <p class="desc" id="rDesc"></p>
+      <div class="yr"><b>2027년 한 줄</b><span id="rYear"></span></div>
+      <div class="lock">
+        <img class="cv" id="rCover" alt="">
+        <h3 id="rBookTitle">내 일간 2027 운세 PDF</h3>
+        <ul>
+          <li><b>01</b>나라는 사람</li>
+          <li><b>02</b>2027 한 해 흐름</li>
+          <li><b>03</b>열두 달 한눈에</li>
+          <li><b>04</b>연애·돈·일·몸 한 줄</li>
+        </ul>
+        <a class="btn dark" id="buy" href="#">2027 운세 PDF 받기</a>
+        <p class="pick" id="rPick"></p>
+      </div>
     </div>
-    <a class="full" href="https://litt.ly/choseungsaju/sale/fbZpfqr">
-      <div class="k">맞춤 사주 리포트</div>
-      <h3>같은 일간이어도 사주는 다 달라요</h3>
-      <p>내 생년월일·태어난 시간의 여덟 글자를 모두 풀어 40·80·120쪽 PDF로 만들어 드려요.</p>
-      <span class="go">13,900원부터 신청하기 →</span>
+    <a class="up" href="#custom">
+      <img src="img/custom.jpg" alt="맞춤 사주 리포트" loading="lazy">
+      <div class="in">
+        <b>같은 일간이어도<br>사주는 다 달라요</b>
+        <p>내 여덟 글자를 모두 풀어 40·80·120쪽으로 만들어요.</p>
+        <span>맞춤 리포트 13,900원부터 →</span>
+      </div>
     </a>
   </section>
+</div>
 
-  <footer>
-    초승사주 · 사주는 성향과 흐름을 참고하는 용도예요. 의료·법률·투자 판단은 전문가와 상의하세요.
-  </footer>
-</main>
+<section class="s">
+  <div class="wrap">
+    <div class="h reveal">
+      <div class="eyebrow">일간이란?</div>
+      <h2>사주 여덟 글자 중<br>‘나 자신’을 나타내는 한 글자</h2>
+      <p>태어난 날의 위 글자예요. 모두 열 가지가 있어요.</p>
+    </div>
+    <div class="gans reveal" id="gans"></div>
+    <div class="explain reveal">일간은 사주의 <b>중심</b>이에요. 다만 사주는 여덟 글자가 함께 움직여서, <b>같은 일간이어도 사람마다 흐름이 달라요.</b> 가볍게 보려면 일간편, 내 사주를 제대로 보려면 맞춤 리포트를 추천해요.</div>
+  </div>
+</section>
+
+<section class="s" style="background:var(--sand);padding-top:60px">
+  <div class="wrap">
+    <div class="h reveal">
+      <div class="eyebrow">리포트 고르기</div>
+      <h2>가볍게 볼까, 제대로 볼까</h2>
+    </div>
+    <div class="cmp">
+      <div class="prod reveal">
+        <img src="img/ilgan.jpg" alt="일간편 표지 10권" loading="lazy">
+        <div class="in">
+          <span class="badge">일간편 · 6쪽 PDF</span>
+          <h3>내 일간 2027 운세</h3>
+          <p class="for">내 일간 하나로 2027년을 가볍게 보고 싶은 분</p>
+          <ul>
+            <li>나라는 사람 (일간 성격)</li>
+            <li>2027 한 해 흐름</li>
+            <li>열두 달 한눈에 (합이 드는 달·부딪히는 달)</li>
+            <li>연애·돈·일·몸 한 줄씩</li>
+          </ul>
+          <div class="pr"><s>3,000원</s><em>67%</em><strong>990원</strong></div>
+          <a class="btn dark" href="#calc">먼저 내 일간 찾기</a>
+        </div>
+      </div>
+      <div class="prod hi reveal" id="custom">
+        <img src="img/custom.jpg" alt="맞춤 사주 리포트 페이지" loading="lazy">
+        <div class="in">
+          <span class="badge">맞춤 리포트 · 40·80·120쪽 PDF</span>
+          <h3>나만의 사주 리포트</h3>
+          <p class="for">내 여덟 글자 전체로 2027년을 제대로 보고 싶은 분</p>
+          <ul>
+            <li>사주 원국표 · 나는 어떤 사람인가</li>
+            <li>2027 정미년 총운 · 12개월 월별 흐름</li>
+            <li>재물 / 직업·이직 / 연애·결혼 / 건강 습관</li>
+            <li>한 장 요약</li>
+          </ul>
+          <div class="pr"><s>20,000원</s><em>31%</em><strong>13,900원</strong><small>부터</small></div>
+          <a class="btn main" href="#packages">패키지 고르기</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="night">
+  <div class="stars" id="stars2"></div>
+  <section class="s">
+    <div class="wrap">
+      <div class="h reveal">
+        <div class="eyebrow">실제 리포트 미리보기</div>
+        <h2><span class="foil">이렇게 만들어 드려요</span></h2>
+        <p>DELUXE 80쪽 예시 리포트의 실제 페이지예요.</p>
+      </div>
+      <div class="rail">
+        <figure><img src="img/s3.jpg" alt="사주 원국표 페이지" loading="lazy"><figcaption><b>1장 · 사주 원국표</b> — 여덟 글자를 한눈에</figcaption></figure>
+        <figure><img src="img/s9.jpg" alt="나는 어떤 사람인가 페이지" loading="lazy"><figcaption><b>2장 · 나는 어떤 사람인가</b> — 타고난 성향</figcaption></figure>
+        <figure><img src="img/s23.jpg" alt="열두 달 한눈에 페이지" loading="lazy"><figcaption><b>2027 총운</b> — 열두 달 흐름 한눈에</figcaption></figure>
+      </div>
+      <p class="hint">← 옆으로 넘겨 보세요 →</p>
+    </div>
+  </section>
+</div>
+
+<section class="s" id="packages">
+  <div class="wrap">
+    <div class="h reveal">
+      <div class="eyebrow">맞춤 리포트 패키지</div>
+      <h2>궁금한 만큼 골라 보세요</h2>
+      <p>세 패키지 모두 내 생년월일·태어난 시간으로 새로 만들어요.</p>
+    </div>
+    <div class="pk">
+      <div class="tier reveal">
+        <div class="row"><div><h4>STANDARD</h4><h3>고민 하나를 깊게</h3></div>
+          <div class="pp"><s>20,000원</s><em>31%</em><strong>13,900원</strong></div></div>
+        <p>연애·재회 / 재물 / 직업·이직 중 하나를 골라 깊게 풀어요.</p>
+        <div class="meta">약 40쪽 PDF · 정보를 모두 받은 날부터 3일 안에</div>
+      </div>
+      <div class="tier best reveal">
+        <span class="rib">2027 한 해 전체</span>
+        <div class="row"><div><h4>DELUXE</h4><h3>한 해 전체 + 열두 달</h3></div>
+          <div class="pp"><s>50,000원</s><em>40%</em><strong>29,900원</strong></div></div>
+        <p>2027년 총운과 12개월 월별 흐름, 재물·직업·연애·건강까지 한 권에.</p>
+        <div class="meta">약 80쪽 PDF · 정보를 모두 받은 날부터 3일 안에</div>
+      </div>
+      <div class="tier reveal">
+        <div class="row"><div><h4>PREMIUM</h4><h3>3년 흐름 + 10년 대운</h3></div>
+          <div class="pp"><s>80,000원</s><em>38%</em><strong>49,900원</strong></div></div>
+        <p>DELUXE에 2027~2029 3년 흐름과 10년 대운까지 더했어요.</p>
+        <div class="meta">약 120쪽 PDF · 정보를 모두 받은 날부터 4일 안에</div>
+      </div>
+      <a class="btn main reveal" href="https://litt.ly/choseungsaju/sale/fbZpfqr">맞춤 리포트 신청하기</a>
+      <p class="note">결제는 리틀리에서 해요. 결제 화면에서 패키지를 고르고 생년월일·태어난 시간·메일을 적어 주세요.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s" style="background:var(--sand)">
+  <div class="wrap">
+    <div class="h reveal">
+      <div class="eyebrow">받는 방법</div>
+      <h2>맞춤 리포트는 이렇게 받아요</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">1</div><div><b>결제하며 정보 적기</b><p>호칭·성별, 생년월일(양력·음력, 윤달 여부), 태어난 시간(모르면 모름), 태어난 지역, PDF 받을 메일을 적어 주세요. STANDARD는 고를 주제도 함께 적어요.</p></div></div>
+      <div class="step reveal"><div class="n">2</div><div><b>내 사주로 리포트 제작</b><p>적어 주신 정보로 사주를 세우고 리포트를 만들어요.</p></div></div>
+      <div class="step reveal"><div class="n">3</div><div><b>메일로 PDF 받기</b><p>정보를 모두 받은 날부터 STANDARD·DELUXE는 3일, PREMIUM은 4일 안에 보내 드려요.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="h reveal">
+      <div class="eyebrow">자주 묻는 질문</div>
+      <h2>궁금한 점</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>일간편과 맞춤 리포트는 뭐가 달라요?</summary><p>일간편은 같은 일간이면 같은 내용이에요(6쪽). 맞춤 리포트는 내 생년월일·태어난 시간의 여덟 글자 전체로 한 사람만을 위해 새로 만들어요(40·80·120쪽).</p></details>
+      <details><summary>태어난 시간을 몰라도 되나요?</summary><p>네. 신청할 때 태어난 시간에 ‘모름’이라고 적어 주시면 돼요.</p></details>
+      <details><summary>음력 생일도 되나요?</summary><p>네. 위 일간 찾기에서 ‘음력’을 고르면 되고, 맞춤 리포트 신청 때는 음력·윤달 여부를 함께 적어 주세요.</p></details>
+      <details><summary>상담도 해 주나요?</summary><p>실시간·전화 상담이 아닌 PDF 문서로 드리는 서비스예요.</p></details>
+      <details><summary>보낸 정보는 어떻게 되나요?</summary><p>리포트를 만드는 데만 쓰고, 보내 드린 뒤 30일이 지나면 삭제해요. 위 일간 찾기에 넣는 생일은 이 화면 안에서만 계산하고 어디에도 보내지 않아요.</p></details>
+      <details><summary>사주 풀이를 그대로 믿어도 되나요?</summary><p>사주 풀이는 흐름을 점검하는 참고 자료예요. 건강·법률·투자 결정을 대신하지 않아요.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="night">
+  <div class="stars" id="stars3"></div>
+  <div class="wrap final">
+    <div class="eyebrow">2027 정미년</div>
+    <h2><span class="foil">새해가 오기 전에<br>나의 한 해를 먼저 읽어 두세요</span></h2>
+    <div class="orn"><b></b><i></i><b></b></div>
+    <div class="btns">
+      <a class="btn main" href="#calc">무료로 내 일간 찾기</a>
+      <a class="btn ghost" href="https://litt.ly/choseungsaju/sale/fbZpfqr">맞춤 리포트 신청하기</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap"><b>초승사주</b><br>사주는 성향과 흐름을 참고하는 용도예요. 의료·법률·투자 판단은 전문가와 상의하세요.<br>결제·주문은 리틀리(litt.ly/choseungsaju)에서 진행돼요.</div>
+</footer>
+
+<div class="bar" id="bar"><div class="in">
+  <a class="a1" href="#calc">무료 일간 찾기</a>
+  <a class="a2" href="#packages">맞춤 리포트 13,900원~</a>
+</div></div>
 
 <script>
 const INFO = [{"han": "甲", "ko": "갑", "el": "목", "yy": "양", "nature": "큰 나무", "desc": "큰 나무처럼 곧고, 한번 정한 방향은 끝까지 밀고 가는 분", "year": "2027년은 하고 싶은 말·일이 많아지는 해라, 쌓아 둔 걸 꺼내 보이는 게 핵심이에요.", "link": "https://litt.ly/choseungsaju/sale/pzkc0mM"}, {"han": "乙", "ko": "을", "el": "목", "yy": "음", "nature": "풀·덩굴", "desc": "덩굴처럼 유연해서 어디서든 사람과 길을 잘 찾아내는 분", "year": "2027년은 하고 싶은 말·일이 많아지는 해라, 쌓아 둔 걸 꺼내 보이는 게 핵심이에요.", "link": "https://litt.ly/choseungsaju/sale/pzkc0mM"}, {"han": "丙", "ko": "병", "el": "화", "yy": "양", "nature": "태양", "desc": "태양처럼 밝고 솔직해서 주변을 먼저 챙기는 분", "year": "2027년은 내 힘이 세지는 해라, 남 눈치보다 내 기준으로 움직일 때 결과가 좋아요.", "link": "https://litt.ly/choseungsaju/sale/pzkc0mM"}, {"han": "丁", "ko": "정", "el": "화", "yy": "음", "nature": "촛불", "desc": "촛불처럼 섬세하고 따뜻해서 한 사람에게 깊게 마음 쓰는 분", "year": "2027년은 내 힘이 세지는 해라, 남 눈치보다 내 기준으로 움직일 때 결과가 좋아요.", "link": "https://litt.ly/choseungsaju/sale/pzkc0mM"}, {"han": "戊", "ko": "무", "el": "토", "yy": "양", "nature": "큰 산", "desc": "큰 산처럼 묵직하고 믿음직해서 쉽게 흔들리지 않는 분", "year": "2027년은 쉬어 가며 채우는 해라, 서두르기보다 준비할수록 운이 받쳐 줘요.", "link": "https://litt.ly/choseungsaju/sale/pzkc0mM"}, {"han": "己", "ko": "기", "el": "토", "yy": "음", "nature": "기름진 밭", "desc": "기름진 밭처럼 포용력이 있고 실속을 챙길 줄 아는 분", "year": "2027년은 쉬어 가며 채우는 해라, 서두르기보다 준비할수록 운이 받쳐 줘요.", "link": "https://litt.ly/choseungsaju/sale/pzkc0mM"}, {"han": "庚", "ko": "경", "el": "금", "yy": "양", "nature": "바위·쇠", "desc": "단단한 바위·쇠처럼 결단력 있고 의리가 강한 분", "year": "2027년은 무게가 실리는 해라, 부담도 있지만 그만큼 인정받는 일이 생겨요.", "link": "https://litt.ly/choseungsaju/sale/pzkc0mM"}, {"han": "辛", "ko": "신", "el": "금", "yy": "음", "nature": "보석", "desc": "다듬어진 보석처럼 감각이 예리하고 기준이 높은 분", "year": "2027년은 무게가 실리는 해라, 부담도 있지만 그만큼 인정받는 일이 생겨요.", "link": "https://litt.ly/choseungsaju/sale/pzkc0mM"}, {"han": "壬", "ko": "임", "el": "수", "yy": "양", "nature": "큰 강물", "desc": "큰 강물처럼 생각이 넓고 흐름을 읽는 눈이 있는 분", "year": "2027년은 결과가 손에 잡히는 해라, 미뤄 둔 돈 문제를 정리하기 좋아요.", "link": "https://litt.ly/choseungsaju/sale/pzkc0mM"}, {"han": "癸", "ko": "계", "el": "수", "yy": "음", "nature": "이슬비", "desc": "이슬비처럼 조용하지만 직관과 공감 능력이 뛰어난 분", "year": "2027년은 결과가 손에 잡히는 해라, 미뤄 둔 돈 문제를 정리하기 좋아요.", "link": "https://litt.ly/choseungsaju/sale/pzkc0mM"}];
-const LUNAR = {"1930":[-14581,[[1,0,29],[2,0,30],[3,0,30],[4,0,29],[5,0,29],[6,0,30],[6,1,29],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,29]]],"1931":[-14198,[[1,0,30],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1932":[-13844,[[1,0,30],[2,0,30],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,29],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1933":[-13489,[[1,0,29],[2,0,30],[3,0,30],[4,0,29],[5,0,30],[5,1,30],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,29],[12,0,30]]],"1934":[-13105,[[1,0,29],[2,0,30],[3,0,29],[4,0,30],[5,0,30],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"1935":[-12750,[[1,0,29],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,29]]],"1936":[-12396,[[1,0,30],[2,0,29],[3,0,29],[3,1,30],[4,0,29],[5,0,29],[6,0,30],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,30],[12,0,29]]],"1937":[-12012,[[1,0,30],[2,0,29],[3,0,29],[4,0,30],[5,0,29],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,30],[12,0,29]]],"1938":[-11658,[[1,0,30],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[6,0,29],[7,0,29],[7,1,30],[8,0,29],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"1939":[-11274,[[1,0,30],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1940":[-10920,[[1,0,30],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1941":[-10566,[[1,0,30],[2,0,30],[3,0,29],[4,0,30],[5,0,30],[6,0,29],[6,1,30],[7,0,29],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1942":[-10182,[[1,0,30],[2,0,29],[3,0,30],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1943":[-9827,[[1,0,29],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1944":[-9473,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[4,1,30],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,30],[10,0,29],[11,0,30],[12,0,30]]],"1945":[-9088,[[1,0,29],[2,0,29],[3,0,30],[4,0,29],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"1946":[-8734,[[1,0,30],[2,0,29],[3,0,29],[4,0,30],[5,0,29],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"1947":[-8380,[[1,0,30],[2,0,30],[2,1,29],[3,0,29],[4,0,30],[5,0,29],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,30]]],"1948":[-7996,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1949":[-7642,[[1,0,30],[2,0,29],[3,0,30],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[7,1,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1950":[-7258,[[1,0,29],[2,0,30],[3,0,30],[4,0,29],[5,0,30],[6,0,30],[7,0,29],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1951":[-6904,[[1,0,30],[2,0,29],[3,0,30],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1952":[-6549,[[1,0,29],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[5,1,30],[6,0,29],[7,0,30],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1953":[-6165,[[1,0,29],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[6,0,30],[7,0,29],[8,0,30],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1954":[-5811,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,30],[10,0,29],[11,0,30],[12,0,30]]],"1955":[-5456,[[1,0,29],[2,0,30],[3,0,29],[3,1,30],[4,0,29],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,30]]],"1956":[-5072,[[1,0,29],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,30]]],"1957":[-4718,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[8,1,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1958":[-4335,[[1,0,30],[2,0,30],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1959":[-3980,[[1,0,29],[2,0,30],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1960":[-3626,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,30],[6,1,29],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1961":[-3242,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1962":[-2887,[[1,0,29],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,29]]],"1963":[-2533,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[4,1,29],[5,0,30],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,30],[12,0,29]]],"1964":[-2149,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,30]]],"1965":[-1794,[[1,0,29],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,29],[7,0,30],[8,0,29],[9,0,29],[10,0,30],[11,0,30],[12,0,29]]],"1966":[-1441,[[1,0,30],[2,0,30],[3,0,30],[3,1,29],[4,0,30],[5,0,29],[6,0,29],[7,0,30],[8,0,29],[9,0,29],[10,0,30],[11,0,30],[12,0,29]]],"1967":[-1057,[[1,0,30],[2,0,30],[3,0,29],[4,0,30],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1968":[-702,[[1,0,29],[2,0,30],[3,0,29],[4,0,30],[5,0,30],[6,0,29],[7,0,30],[7,1,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1969":[-318,[[1,0,29],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1970":[36,[[1,0,30],[2,0,29],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"1971":[391,[[1,0,29],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[5,1,29],[6,0,30],[7,0,29],[8,0,30],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"1972":[775,[[1,0,29],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"1973":[1129,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,29],[6,0,30],[7,0,29],[8,0,29],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"1974":[1483,[[1,0,30],[2,0,30],[3,0,29],[4,0,30],[4,1,29],[5,0,29],[6,0,30],[7,0,29],[8,0,29],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"1975":[1867,[[1,0,30],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,29],[7,0,30],[8,0,29],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1976":[2221,[[1,0,30],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[8,1,29],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1977":[2605,[[1,0,30],[2,0,29],[3,0,30],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,29]]],"1978":[2959,[[1,0,30],[2,0,29],[3,0,30],[4,0,30],[5,0,29],[6,0,30],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1979":[3314,[[1,0,30],[2,0,29],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[6,1,30],[7,0,29],[8,0,30],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1980":[3698,[[1,0,30],[2,0,29],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,30],[10,0,29],[11,0,30],[12,0,30]]],"1981":[4053,[[1,0,29],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[9,0,30],[10,0,29],[11,0,30],[12,0,30]]],"1982":[4407,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[4,1,29],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,30]]],"1983":[4791,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,29],[6,0,30],[7,0,29],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,30]]],"1984":[5145,[[1,0,30],[2,0,29],[3,0,30],[4,0,30],[5,0,29],[6,0,29],[7,0,30],[8,0,29],[9,0,29],[10,0,30],[10,1,29],[11,0,30],[12,0,30]]],"1985":[5529,[[1,0,29],[2,0,30],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,29],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1986":[5883,[[1,0,29],[2,0,30],[3,0,30],[4,0,29],[5,0,30],[6,0,30],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,29]]],"1987":[6237,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,30],[6,1,29],[7,0,30],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,29]]],"1988":[6621,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,29]]],"1989":[6976,[[1,0,30],[2,0,29],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,30]]],"1990":[7331,[[1,0,29],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[5,1,29],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,30],[12,0,30]]],"1991":[7715,[[1,0,29],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,30]]],"1992":[8069,[[1,0,29],[2,0,30],[3,0,30],[4,0,29],[5,0,29],[6,0,30],[7,0,29],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,30]]],"1993":[8423,[[1,0,29],[2,0,30],[3,0,30],[3,1,29],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1994":[8806,[[1,0,30],[2,0,30],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,29],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1995":[9161,[[1,0,29],[2,0,30],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,30],[8,1,29],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1996":[9545,[[1,0,29],[2,0,30],[3,0,29],[4,0,30],[5,0,30],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,29],[12,0,29]]],"1997":[9899,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,29]]],"1998":[10254,[[1,0,30],[2,0,29],[3,0,29],[4,0,30],[5,0,29],[5,1,29],[6,0,30],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"1999":[10638,[[1,0,30],[2,0,29],[3,0,29],[4,0,30],[5,0,29],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,30],[12,0,29]]],"2000":[10992,[[1,0,30],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,29]]],"2001":[11346,[[1,0,30],[2,0,30],[3,0,29],[4,0,30],[4,1,29],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"2002":[11730,[[1,0,30],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"2003":[12084,[[1,0,30],[2,0,30],[3,0,29],[4,0,30],[5,0,30],[6,0,29],[7,0,30],[8,0,29],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"2004":[12439,[[1,0,29],[2,0,30],[2,1,29],[3,0,30],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"2005":[12823,[[1,0,29],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"2006":[13177,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[7,1,29],[8,0,30],[9,0,30],[10,0,29],[11,0,30],[12,0,30]]],"2007":[13562,[[1,0,29],[2,0,29],[3,0,30],[4,0,29],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"2008":[13916,[[1,0,30],[2,0,29],[3,0,29],[4,0,30],[5,0,29],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"2009":[14270,[[1,0,30],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[5,1,29],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,30]]],"2010":[14654,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"2011":[15008,[[1,0,30],[2,0,29],[3,0,30],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"2012":[15362,[[1,0,30],[2,0,29],[3,0,30],[4,0,30],[4,1,29],[5,0,30],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"2013":[15746,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,30],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"2014":[16101,[[1,0,29],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,30],[9,1,29],[10,0,30],[11,0,29],[12,0,30]]],"2015":[16485,[[1,0,29],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,30],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]]};          // 음력 해 → [1970-01-01부터 날수(음력 1월 1일), [[달, 윤달, 날수]...]]
-const REF = 17;              // 1970-01-01의 60갑자 번호
+const LUNAR = {"1930":[-14581,[[1,0,29],[2,0,30],[3,0,30],[4,0,29],[5,0,29],[6,0,30],[6,1,29],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,29]]],"1931":[-14198,[[1,0,30],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1932":[-13844,[[1,0,30],[2,0,30],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,29],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1933":[-13489,[[1,0,29],[2,0,30],[3,0,30],[4,0,29],[5,0,30],[5,1,30],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,29],[12,0,30]]],"1934":[-13105,[[1,0,29],[2,0,30],[3,0,29],[4,0,30],[5,0,30],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"1935":[-12750,[[1,0,29],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,29]]],"1936":[-12396,[[1,0,30],[2,0,29],[3,0,29],[3,1,30],[4,0,29],[5,0,29],[6,0,30],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,30],[12,0,29]]],"1937":[-12012,[[1,0,30],[2,0,29],[3,0,29],[4,0,30],[5,0,29],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,30],[12,0,29]]],"1938":[-11658,[[1,0,30],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[6,0,29],[7,0,29],[7,1,30],[8,0,29],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"1939":[-11274,[[1,0,30],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1940":[-10920,[[1,0,30],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1941":[-10566,[[1,0,30],[2,0,30],[3,0,29],[4,0,30],[5,0,30],[6,0,29],[6,1,30],[7,0,29],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1942":[-10182,[[1,0,30],[2,0,29],[3,0,30],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1943":[-9827,[[1,0,29],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1944":[-9473,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[4,1,30],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,30],[10,0,29],[11,0,30],[12,0,30]]],"1945":[-9088,[[1,0,29],[2,0,29],[3,0,30],[4,0,29],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"1946":[-8734,[[1,0,30],[2,0,29],[3,0,29],[4,0,30],[5,0,29],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"1947":[-8380,[[1,0,30],[2,0,30],[2,1,29],[3,0,29],[4,0,30],[5,0,29],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,30]]],"1948":[-7996,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1949":[-7642,[[1,0,30],[2,0,29],[3,0,30],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[7,1,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1950":[-7258,[[1,0,29],[2,0,30],[3,0,30],[4,0,29],[5,0,30],[6,0,30],[7,0,29],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1951":[-6904,[[1,0,30],[2,0,29],[3,0,30],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1952":[-6549,[[1,0,29],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[5,1,30],[6,0,29],[7,0,30],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1953":[-6165,[[1,0,29],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[6,0,30],[7,0,29],[8,0,30],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1954":[-5811,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,30],[10,0,29],[11,0,30],[12,0,30]]],"1955":[-5456,[[1,0,29],[2,0,30],[3,0,29],[3,1,30],[4,0,29],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,30]]],"1956":[-5072,[[1,0,29],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,30]]],"1957":[-4718,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[8,1,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1958":[-4335,[[1,0,30],[2,0,30],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1959":[-3980,[[1,0,29],[2,0,30],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1960":[-3626,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,30],[6,1,29],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1961":[-3242,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1962":[-2887,[[1,0,29],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,29]]],"1963":[-2533,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[4,1,29],[5,0,30],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,30],[12,0,29]]],"1964":[-2149,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,30]]],"1965":[-1794,[[1,0,29],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,29],[7,0,30],[8,0,29],[9,0,29],[10,0,30],[11,0,30],[12,0,29]]],"1966":[-1441,[[1,0,30],[2,0,30],[3,0,30],[3,1,29],[4,0,30],[5,0,29],[6,0,29],[7,0,30],[8,0,29],[9,0,29],[10,0,30],[11,0,30],[12,0,29]]],"1967":[-1057,[[1,0,30],[2,0,30],[3,0,29],[4,0,30],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1968":[-702,[[1,0,29],[2,0,30],[3,0,29],[4,0,30],[5,0,30],[6,0,29],[7,0,30],[7,1,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1969":[-318,[[1,0,29],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1970":[36,[[1,0,30],[2,0,29],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"1971":[391,[[1,0,29],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[5,1,29],[6,0,30],[7,0,29],[8,0,30],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"1972":[775,[[1,0,29],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"1973":[1129,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,29],[6,0,30],[7,0,29],[8,0,29],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"1974":[1483,[[1,0,30],[2,0,30],[3,0,29],[4,0,30],[4,1,29],[5,0,29],[6,0,30],[7,0,29],[8,0,29],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"1975":[1867,[[1,0,30],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,29],[7,0,30],[8,0,29],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1976":[2221,[[1,0,30],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[8,1,29],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1977":[2605,[[1,0,30],[2,0,29],[3,0,30],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,29]]],"1978":[2959,[[1,0,30],[2,0,29],[3,0,30],[4,0,30],[5,0,29],[6,0,30],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1979":[3314,[[1,0,30],[2,0,29],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[6,1,30],[7,0,29],[8,0,30],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1980":[3698,[[1,0,30],[2,0,29],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,30],[10,0,29],[11,0,30],[12,0,30]]],"1981":[4053,[[1,0,29],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[9,0,30],[10,0,29],[11,0,30],[12,0,30]]],"1982":[4407,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[4,1,29],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,30]]],"1983":[4791,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,29],[6,0,30],[7,0,29],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,30]]],"1984":[5145,[[1,0,30],[2,0,29],[3,0,30],[4,0,30],[5,0,29],[6,0,29],[7,0,30],[8,0,29],[9,0,29],[10,0,30],[10,1,29],[11,0,30],[12,0,30]]],"1985":[5529,[[1,0,29],[2,0,30],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,29],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1986":[5883,[[1,0,29],[2,0,30],[3,0,30],[4,0,29],[5,0,30],[6,0,30],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,29]]],"1987":[6237,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,30],[6,1,29],[7,0,30],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,29]]],"1988":[6621,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,29]]],"1989":[6976,[[1,0,30],[2,0,29],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,30]]],"1990":[7331,[[1,0,29],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[5,1,29],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,30],[12,0,30]]],"1991":[7715,[[1,0,29],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,30]]],"1992":[8069,[[1,0,29],[2,0,30],[3,0,30],[4,0,29],[5,0,29],[6,0,30],[7,0,29],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,30]]],"1993":[8423,[[1,0,29],[2,0,30],[3,0,30],[3,1,29],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"1994":[8806,[[1,0,30],[2,0,30],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,29],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1995":[9161,[[1,0,29],[2,0,30],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,30],[8,1,29],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"1996":[9545,[[1,0,29],[2,0,30],[3,0,29],[4,0,30],[5,0,30],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,29],[12,0,29]]],"1997":[9899,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,29]]],"1998":[10254,[[1,0,30],[2,0,29],[3,0,29],[4,0,30],[5,0,29],[5,1,29],[6,0,30],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"1999":[10638,[[1,0,30],[2,0,29],[3,0,29],[4,0,30],[5,0,29],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,30],[12,0,29]]],"2000":[10992,[[1,0,30],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,30],[12,0,29]]],"2001":[11346,[[1,0,30],[2,0,30],[3,0,29],[4,0,30],[4,1,29],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"2002":[11730,[[1,0,30],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"2003":[12084,[[1,0,30],[2,0,30],[3,0,29],[4,0,30],[5,0,30],[6,0,29],[7,0,30],[8,0,29],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"2004":[12439,[[1,0,29],[2,0,30],[2,1,29],[3,0,30],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"2005":[12823,[[1,0,29],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"2006":[13177,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[7,1,29],[8,0,30],[9,0,30],[10,0,29],[11,0,30],[12,0,30]]],"2007":[13562,[[1,0,29],[2,0,29],[3,0,30],[4,0,29],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"2008":[13916,[[1,0,30],[2,0,29],[3,0,29],[4,0,30],[5,0,29],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,30],[11,0,29],[12,0,30]]],"2009":[14270,[[1,0,30],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[5,1,29],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,30]]],"2010":[14654,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,29],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"2011":[15008,[[1,0,30],[2,0,29],[3,0,30],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"2012":[15362,[[1,0,30],[2,0,29],[3,0,30],[4,0,30],[4,1,29],[5,0,30],[6,0,29],[7,0,30],[8,0,29],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]],"2013":[15746,[[1,0,30],[2,0,29],[3,0,30],[4,0,29],[5,0,30],[6,0,30],[7,0,29],[8,0,30],[9,0,29],[10,0,30],[11,0,29],[12,0,30]]],"2014":[16101,[[1,0,29],[2,0,30],[3,0,29],[4,0,30],[5,0,29],[6,0,30],[7,0,29],[8,0,30],[9,0,30],[9,1,29],[10,0,30],[11,0,29],[12,0,30]]],"2015":[16485,[[1,0,29],[2,0,30],[3,0,29],[4,0,29],[5,0,30],[6,0,29],[7,0,30],[8,0,30],[9,0,30],[10,0,29],[11,0,30],[12,0,29]]]};
+const REF = 17;
+const P_IL = "990", P_IL_LIST = "3,000", P_IL_OFF = "67";
 let cal = "solar";
-
 const $ = id => document.getElementById(id);
 const opt = (el, from, to, sel, fmt) => { el.innerHTML = ""; for (let v = from; v <= to; v++) { const o = document.createElement("option"); o.value = v; o.textContent = fmt(v); if (v === sel) o.selected = true; el.appendChild(o); } };
+
+// stars
+function stars(id, n) { const s = $(id); if (!s) return; let h = ""; for (let i = 0; i < n; i++) h += `<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*4).toFixed(2)}s;transform:scale(${(.6+Math.random()).toFixed(2)})"></i>`; s.innerHTML = h; }
+stars("stars", 40); stars("stars2", 30); stars("stars3", 30);
+
+// 10 gans
+$("gans").innerHTML = INFO.map(g => `<div class="e-${g.el}"><span>${g.han}</span><small>${g.ko}${g.el}</small></div>`).join("");
 
 function fillDays() {
   const y = +$("y").value, m = +$("m").value;
@@ -128,7 +466,6 @@ function fillDays() {
 }
 function hasLeap() { const y = +$("y").value, m = +$("m").value; return cal === "lunar" && (LUNAR[y] || [0, []])[1].some(a => a[0] === m && a[1] === 1); }
 function refresh() { $("leapWrap").style.display = hasLeap() ? "flex" : "none"; if (!hasLeap()) $("leap").checked = false; fillDays(); }
-
 opt($("y"), 1930, 2015, 1990, v => v + "년");
 opt($("m"), 1, 12, 1, v => v + "월");
 refresh();
@@ -136,8 +473,6 @@ refresh();
 document.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
   document.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x === b)); cal = b.dataset.cal; refresh();
 });
-
-// 양력 날짜 → 1970-01-01부터 날수
 function solarDays(y, m, d) { return Math.round(Date.UTC(y, m - 1, d) / 86400000); }
 function lunarDays(y, m, d, leap) {
   const t = LUNAR[y]; if (!t) return null;
@@ -152,19 +487,29 @@ $("go").onclick = () => {
   let days = cal === "solar" ? solarDays(y, m, d) : lunarDays(y, m, d, $("leap").checked);
   if (days === null) { $("err").textContent = "그 음력 날짜는 없어요. 다시 골라 주세요."; $("err").style.display = "block"; return; }
   $("err").style.display = "none";
-  if ($("late").checked) days += 1;     // 23:30부터는 다음 날 일주로 봐요
-  const g = INFO[dayGan(days)];
+  if ($("late").checked) days += 1;
+  const i = dayGan(days), g = INFO[i];
   $("rHan").textContent = g.han;
-  $("rName").innerHTML = `${g.ko}${g.el} 일간<small>${g.yy}의 ${g.el} · ${g.nature}</small>`;
+  $("rName").textContent = `${g.ko}${g.el} 일간`;
+  $("rTag").textContent = `${g.yy}의 ${g.el} · ${g.nature}`;
   $("rDesc").textContent = `${g.ko}${g.el} 일간은 ${g.desc}이에요.`;
   $("rYear").textContent = g.year;
-  const cv = $("rCover"); cv.src = `covers/${dayGan(days)}.jpg`; cv.alt = `${g.ko}${g.el} 일간편 표지`; cv.style.display = "block";
+  const cv = $("rCover"); cv.src = `covers/${i}.jpg`; cv.alt = `${g.ko}${g.el} 일간편 표지`;
+  $("rBookTitle").textContent = `${g.ko}${g.el} 일간 2027 운세 PDF`;
   const b = $("buy");
-  if (g.link) { b.href = g.link; b.className = "btn gold"; b.innerHTML = `${g.ko}${g.el} 2027 운세 PDF 받기<span class="price"><s>3,000원</s> <b>67%</b> 1,000원</span>`; $("rPick").textContent = `결제 화면 목록에서 '${g.ko}${g.el}(${g.han})'${"목금".includes(g.el) ? "을" : "를"} 골라 주세요`; }
-  else { b.removeAttribute("href"); b.className = "btn off"; b.textContent = `${g.ko}${g.el} 리포트 준비 중이에요`; }
+  b.href = g.link;
+  b.innerHTML = `${g.ko}${g.el} 2027 운세 PDF 받기<span class="price"><s>${P_IL_LIST}원</s><em>${P_IL_OFF}%</em>${P_IL}원</span>`;
+  $("rPick").textContent = `결제 화면 목록에서 '${g.ko}${g.el}(${g.han})'${"목금".includes(g.el) ? "을" : "를"} 골라 주세요 · 6쪽 PDF`;
   $("res").style.display = "block";
-  $("res").scrollIntoView({ behavior: "smooth" });
+  $("res").scrollIntoView({ behavior: "smooth", block: "start" });
 };
+
+// sticky bar after calculator leaves view
+const bar = $("bar");
+new IntersectionObserver(es => es.forEach(e => bar.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0))).observe($("calc"));
+// reveal
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 </script>
 </body>
 </html>
