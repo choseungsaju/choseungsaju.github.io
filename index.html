@@ -32,6 +32,14 @@
   .btn.off { background:#eee3d4; color:var(--sub); cursor:default }
   .note { font-size:12.5px; color:var(--sub); margin-top:10px }
   #res { display:none; margin-top:22px }
+  .btn .price { display:block; font-size:14px; font-weight:700; margin-top:4px; opacity:.95 }
+  .btn .price s { opacity:.6; font-weight:400 }
+  .btn .price b { color:#ff8a7a }
+  .full { display:block; text-decoration:none; color:#fff; background:var(--navy); border-radius:18px; padding:20px; margin-top:16px; box-shadow:0 6px 20px rgba(20,25,60,.18) }
+  .full .k { color:var(--moon); font-size:12.5px; font-weight:700; letter-spacing:2px }
+  .full h3 { font-size:19px; line-height:1.4; margin:6px 0 6px }
+  .full p { font-size:14px; color:#d9dcef }
+  .full .go { display:inline-block; margin-top:12px; background:#fff; color:var(--navy); font-weight:800; font-size:15px; padding:10px 16px; border-radius:12px }
   .cover { display:block; width:62%; margin:20px auto 0; border-radius:10px; box-shadow:0 8px 22px rgba(60,40,10,.18) }
   .big { display:flex; align-items:center; gap:16px }
   .han { font-size:56px; font-weight:800; color:var(--navy); line-height:1; font-family:'Nanum Myeongjo','AppleMyungjo',serif }
@@ -88,6 +96,12 @@
         <li id="rPick">결제 화면 목록에서 내 일간을 골라 주세요</li>
       </ul>
     </div>
+    <a class="full" href="https://litt.ly/choseungsaju/sale/fbZpfqr">
+      <div class="k">맞춤 사주 리포트</div>
+      <h3>같은 일간이어도 사주는 다 달라요</h3>
+      <p>내 생년월일·태어난 시간의 여덟 글자를 모두 풀어 40·80·120쪽 PDF로 만들어 드려요.</p>
+      <span class="go">11,000원부터 신청하기 →</span>
+    </a>
   </section>
 
   <footer>
@@ -146,7 +160,7 @@ $("go").onclick = () => {
   $("rYear").textContent = g.year;
   const cv = $("rCover"); cv.src = `covers/${dayGan(days)}.jpg`; cv.alt = `${g.ko}${g.el} 일간편 표지`; cv.style.display = "block";
   const b = $("buy");
-  if (g.link) { b.href = g.link; b.className = "btn gold"; b.textContent = `${g.ko}${g.el} 2027 운세 PDF 받기 · 1,000원`; $("rPick").textContent = `결제 화면 목록에서 '${g.ko}${g.el}(${g.han})'${"목금".includes(g.el) ? "을" : "를"} 골라 주세요`; }
+  if (g.link) { b.href = g.link; b.className = "btn gold"; b.innerHTML = `${g.ko}${g.el} 2027 운세 PDF 받기<span class="price"><s>3,000원</s> <b>67%</b> 1,000원</span>`; $("rPick").textContent = `결제 화면 목록에서 '${g.ko}${g.el}(${g.han})'${"목금".includes(g.el) ? "을" : "를"} 골라 주세요`; }
   else { b.removeAttribute("href"); b.className = "btn off"; b.textContent = `${g.ko}${g.el} 리포트 준비 중이에요`; }
   $("res").style.display = "block";
   $("res").scrollIntoView({ behavior: "smooth" });
