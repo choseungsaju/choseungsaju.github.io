@@ -142,7 +142,7 @@ $("go").onclick = () => {
   $("rDesc").textContent = `${g.ko}${g.el} 일간은 ${g.desc}이에요.`;
   $("rYear").textContent = g.year;
   const b = $("buy");
-  if (g.link) { b.href = g.link; b.className = "btn gold"; b.textContent = `${g.ko}${g.el} 2027 운세 PDF 받기 · 1,000원`; $("rPick").textContent = `결제 화면 목록에서 '${g.ko}${g.el}(${g.han})'을 골라 주세요`; }
+  if (g.link) { b.href = g.link; b.className = "btn gold"; b.textContent = `${g.ko}${g.el} 2027 운세 PDF 받기 · 1,000원`; $("rPick").textContent = `결제 화면 목록에서 '${g.ko}${g.el}(${g.han})'${"목금".includes(g.el) ? "을" : "를"} 골라 주세요`; }
   else { b.removeAttribute("href"); b.className = "btn off"; b.textContent = `${g.ko}${g.el} 리포트 준비 중이에요`; }
   $("res").style.display = "block";
   $("res").scrollIntoView({ behavior: "smooth" });
