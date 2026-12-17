@@ -7,41 +7,43 @@
 <meta name="description" content="생일만 넣으면 내 일간(타고난 나의 글자)과 2027년 한 줄 운세를 무료로 알려 드려요.">
 <meta name="robots" content="noindex">
 <style>
-  :root { --bg:#3a3170; --bg2:#463c84; --ink:#f4efe6; --sub:#b9b0d4; --gold:#f2c46d; --line:rgba(242,196,109,.3); }
+  :root { --bg:#f8ecdd; --bg2:#fffaf3; --ink:#1f2547; --sub:#6e655a; --gold:#b07a2a; --moon:#f2c46d; --navy:#232a52; --line:#ead6ba; }
   * { box-sizing:border-box; margin:0; padding:0 }
   body { font-family:'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif; background:var(--bg); color:var(--ink);
     line-height:1.65; letter-spacing:-.2px; -webkit-font-smoothing:antialiased }
   main { max-width:480px; margin:0 auto; padding:0 22px 40px }
-  .hero { padding:52px 0 26px; position:relative }
-  .moon { position:absolute; right:8px; top:34px; width:54px; height:54px; border-radius:50%; box-shadow:-12px 6px 0 0 var(--gold); transform:rotate(-20deg) }
+  .hero { padding:34px 0 20px; position:relative }
+  .moon { position:absolute; right:8px; top:34px; width:54px; height:54px; border-radius:50%; box-shadow:-12px 6px 0 0 var(--moon); transform:rotate(-20deg) }
   .kicker { color:var(--gold); font-size:13px; font-weight:700; letter-spacing:3px }
-  h1 { font-size:29px; line-height:1.3; margin:12px 0 10px; font-weight:800; letter-spacing:-1px }
+  h1 { font-size:29px; line-height:1.3; margin:12px 0 10px; font-weight:800; letter-spacing:-1px; color:var(--ink) }
+  h1 em { font-style:normal; color:var(--navy); }
   p.sub { color:var(--sub); font-size:15px }
-  .card { background:var(--bg2); border-radius:18px; padding:20px; margin-top:8px }
-  .seg { display:grid; grid-template-columns:1fr 1fr; background:#2e2660; border-radius:12px; padding:4px; margin-bottom:14px }
+  .card { background:var(--bg2); border:1px solid var(--line); border-radius:18px; padding:20px; margin-top:8px; box-shadow:0 6px 20px rgba(120,80,30,.08) }
+  .seg { display:grid; grid-template-columns:1fr 1fr; background:#f3e4cf; border-radius:12px; padding:4px; margin-bottom:14px }
   .seg button { border:0; background:transparent; color:var(--sub); font:inherit; font-size:15px; font-weight:700; padding:10px; border-radius:9px; cursor:pointer }
-  .seg button.on { background:var(--gold); color:var(--bg) }
+  .seg button.on { background:var(--navy); color:#fff }
   label { display:block; font-size:14px; color:var(--sub); margin:12px 0 6px }
   .three { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:8px }
-  select { width:100%; padding:13px 10px; border-radius:12px; border:1px solid rgba(255,255,255,.14); background:#2e2660; color:var(--ink); font-size:16px; font-family:inherit; appearance:none }
+  select { width:100%; padding:13px 10px; border-radius:12px; border:1px solid var(--line); background:#fff; color:var(--ink); font-size:16px; font-family:inherit; appearance:none }
   .check { display:flex; align-items:center; gap:8px; margin-top:10px; font-size:14px; color:var(--sub) }
-  .check input { width:18px; height:18px; accent-color:var(--gold) }
+  .check input { width:18px; height:18px; accent-color:var(--navy) }
   .btn { display:block; text-align:center; padding:17px; border-radius:14px; font-weight:800; font-size:17px; text-decoration:none; border:0; width:100%; cursor:pointer; font-family:inherit; margin-top:18px }
-  .btn.gold { background:var(--gold); color:var(--bg) }
-  .btn.off { background:rgba(255,255,255,.1); color:var(--sub); cursor:default }
+  .btn.gold { background:var(--navy); color:#fff; box-shadow:0 4px 0 #11163a }
+  .btn.off { background:#eee3d4; color:var(--sub); cursor:default }
   .note { font-size:12.5px; color:var(--sub); margin-top:10px }
   #res { display:none; margin-top:22px }
+  .cover { display:block; width:62%; margin:20px auto 0; border-radius:10px; box-shadow:0 8px 22px rgba(60,40,10,.18) }
   .big { display:flex; align-items:center; gap:16px }
-  .han { font-size:56px; font-weight:800; color:var(--gold); line-height:1; font-family:'Nanum Myeongjo','AppleMyungjo',serif }
+  .han { font-size:56px; font-weight:800; color:var(--navy); line-height:1; font-family:'Nanum Myeongjo','AppleMyungjo',serif }
   .big h2 { font-size:22px; line-height:1.3 }
   .big small { display:block; color:var(--sub); font-size:14px; font-weight:400 }
   .line { margin-top:16px; font-size:16px }
-  .year { margin-top:14px; padding:14px 16px; border-left:3px solid var(--gold); background:rgba(255,255,255,.05); border-radius:0 12px 12px 0; font-size:15.5px }
+  .year { margin-top:14px; padding:14px 16px; border-left:3px solid var(--gold); background:#fbf1e3; border-radius:0 12px 12px 0; font-size:15.5px }
   .year b { color:var(--gold); display:block; font-size:13px; margin-bottom:2px }
   .what { margin-top:18px; font-size:14px; color:var(--sub) }
   .what li { margin-left:18px }
-  .err { color:#ffb4a8; font-size:14px; margin-top:10px; display:none }
-  footer { margin-top:34px; font-size:12px; color:#c4bce0; line-height:1.8 }
+  .err { color:#c0392b; font-size:14px; margin-top:10px; display:none }
+  footer { margin-top:34px; font-size:12px; color:var(--sub); line-height:1.8 }
 </style>
 </head>
 <body>
@@ -49,7 +51,7 @@
   <section class="hero">
     <div class="moon" aria-hidden="true"></div>
     <div class="kicker">초승사주 · 무료</div>
-    <h1>생일만 넣으면<br>내 일간이 바로 나와요</h1>
+    <h1>생일만 넣으면<br><em>내 일간이 바로 나와요</em></h1>
     <p class="sub">일간은 사주에서 '나'를 나타내는 글자예요. 내 일간과 2027년 한 줄 운세를 무료로 확인해 보세요.</p>
   </section>
 
@@ -79,6 +81,7 @@
       </div>
       <p class="line" id="rDesc"></p>
       <div class="year"><b>2027년 한 줄</b><span id="rYear"></span></div>
+      <img class="cover" id="rCover" alt="일간편 표지" style="display:none">
       <a class="btn gold" id="buy" href="#">2027 운세 리포트 받기</a>
       <ul class="what">
         <li>나라는 사람 · 2027 한 해 · 열두 달 · 연애·돈·일·몸 (PDF)</li>
@@ -141,6 +144,7 @@ $("go").onclick = () => {
   $("rName").innerHTML = `${g.ko}${g.el} 일간<small>${g.yy}의 ${g.el} · ${g.nature}</small>`;
   $("rDesc").textContent = `${g.ko}${g.el} 일간은 ${g.desc}이에요.`;
   $("rYear").textContent = g.year;
+  const cv = $("rCover"); cv.src = `covers/${dayGan(days)}.jpg`; cv.alt = `${g.ko}${g.el} 일간편 표지`; cv.style.display = "block";
   const b = $("buy");
   if (g.link) { b.href = g.link; b.className = "btn gold"; b.textContent = `${g.ko}${g.el} 2027 운세 PDF 받기 · 1,000원`; $("rPick").textContent = `결제 화면 목록에서 '${g.ko}${g.el}(${g.han})'${"목금".includes(g.el) ? "을" : "를"} 골라 주세요`; }
   else { b.removeAttribute("href"); b.className = "btn off"; b.textContent = `${g.ko}${g.el} 리포트 준비 중이에요`; }
